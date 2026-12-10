@@ -3,259 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banco Avanza — Validación Normal, Ridge y Lasso para Gerencia</title>
+  <title>Banco Avanza — Informe Ejecutivo de Analítica Predictiva</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --blue: #2563eb;
-      --mint: #10b981;
-      --sun: #f59e0b;
-      --coral: #ef4444;
-      --purple: #8b5cf6;
-      --cream: #fffdf6;
+      --navy: #0b1f3a;
+      --navy-mid: #16325b;
+      --slate: #334e68;
+      --muted: #627d98;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --accent: #1d4ed8;
+      --emerald: #0f766e;
+      --emerald-bg: #f0fdfa;
+      --amber: #b45309;
+      --neutral-bar: #9fb3c8;
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #eff6ff 0%, var(--cream) 50%, #ecfdf5 100%);
+      background: var(--bg);
       color: var(--navy);
-      padding: 20px;
+      padding: 28px 20px;
+      line-height: 1.5;
     }
-    .container { max-width: 980px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      color: #fff; border: 3px solid var(--navy); border-radius: 22px;
-      padding: 20px 26px; box-shadow: 0 7px 0 var(--navy);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
     }
-    .hero h1 { margin: 0 0 4px; font-size: 1.62rem; }
-    .hero p { margin: 0; color: #dbeafe; font-size: 0.94rem; }
-    .coin-badge {
-      width: 62px; height: 62px; border-radius: 50%;
-      background: #fbbf24; border: 3px solid var(--navy);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.9rem; font-weight: 900; color: #78350f;
-      animation: bounce 2s infinite ease-in-out; flex-shrink: 0;
+    /* Corporate Banking Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.14);
+      border-bottom: 4px solid #c59b27;
     }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px) rotate(4deg); }
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    @keyframes popIn {
-      from { transform: scale(0) rotate(-20deg); opacity: 0; }
-      to { transform: scale(1) rotate(0); opacity: 1; }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .section {
-      margin-top: 22px; background: #fff; border: 3px solid var(--navy);
-      border-radius: 20px; padding: 20px 24px; box-shadow: 0 6px 0 var(--navy);
+    .header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
     }
-    .section h2 { margin: 0 0 10px; font-size: 1.2rem; color: #1d4ed8; }
-    .btn {
-      background: #fbbf24; color: var(--navy); border: 2.5px solid var(--navy);
-      border-radius: 12px; padding: 8px 14px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 0 var(--navy); transition: all 0.12s ease; font-size: 0.85rem;
+    .btn-print {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--navy); }
-    .btn.active { background: var(--mint); color: #fff; }
-    .calc-box {
-      background: #ecfdf5; border: 2.5px solid var(--navy); border-radius: 16px;
-      padding: 18px; margin-top: 10px;
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
-    .input-money {
-      width: 125px; padding: 6px 10px; font-weight: 900; font-size: 0.95rem;
-      border: 2.5px solid var(--navy); border-radius: 10px; text-align: right; color: #1d4ed8;
+
+    /* Sections */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .big-numbers {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin: 14px 0;
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
     }
-    .num-card {
-      background: #fff; border: 2.5px solid var(--navy); border-radius: 14px;
-      padding: 12px; text-align: center; transition: transform 0.2s;
+    .panel-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
     }
-    .num-card.highlight { background: #fef3c7; border-color: #059669; }
-    .num-card .val { font-size: 1.45rem; font-weight: 900; }
-    .num-card .lbl { font-size: 0.8rem; font-weight: 700; color: #475569; margin-top: 2px; }
-    .coins-row { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; align-items: center; margin-top: 8px; }
-    .mini-coin {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: #fbbf24; border: 2px solid var(--navy);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.72rem; color: #78350f;
-      animation: popIn 0.25s ease;
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .bar-row { display: flex; align-items: center; gap: 12px; margin: 11px 0; }
-    .bar-label { width: 165px; font-weight: 800; font-size: 0.88rem; }
+
+    /* Simulator Controls */
+    .sim-controls {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .slider-wrap label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .slider-wrap input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--navy-mid);
+      cursor: pointer;
+    }
+    .money-input {
+      width: 126px;
+      padding: 7px 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .preset-btn {
+      background: #ffffff;
+      color: var(--slate);
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Metric KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #9fb3c8;
+      border-radius: 8px;
+      padding: 16px 18px;
+      transition: box-shadow 0.2s ease;
+    }
+    .kpi-card.recommended {
+      background: var(--emerald-bg);
+      border-color: #99f6e4;
+      border-top: 3px solid var(--emerald);
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi-card.recommended .kpi-label {
+      color: var(--emerald);
+    }
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-meta {
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+    .roi-strip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid var(--navy-mid);
+      font-size: 0.84rem;
+      color: var(--slate);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(11, 31, 58, 0.2);
+    }
+
+    /* Horizontal Impact Bars */
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .bar-name {
+      width: 175px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
     .bar-track {
-      background: #f1f5f9; border: 2px solid var(--navy); border-radius: 12px;
-      height: 29px; overflow: hidden; flex: 1;
+      flex: 1;
+      height: 24px;
+      background: #edf2f7;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
     }
     .bar-fill {
-      height: 100%; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s;
-      display: flex; align-items: center; padding-left: 10px;
-      color: #fff; font-weight: 800; font-size: 0.82rem; white-space: nowrap;
+      height: 100%;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .bar-val { width: 135px; font-weight: 800; text-align: right; font-size: 0.86rem; }
-    .val-banner {
-      margin: 12px 0; padding: 12px 15px; border: 2.5px solid var(--navy);
-      border-radius: 14px; font-weight: 700; font-size: 0.9rem; background: #eff6ff;
+    .bar-stat {
+      width: 185px;
+      text-align: right;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
-    .stage-card {
-      border: 2.5px solid var(--navy); border-radius: 14px; padding: 13px; font-size: 0.84rem; background: #f8fafc;
+    .stage-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-mid);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--slate);
     }
-    .stage-card.active-card { background: #ecfdf5; box-shadow: 0 4px 0 var(--mint); }
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      border: 2px solid var(--navy); font-weight: 800; font-size: 0.74rem; color: #fff; margin-bottom: 6px;
+
+    /* Comparison Cards */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
     }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
-    .step-box {
-      background: #f8fafc; border: 2.5px solid var(--navy); border-radius: 14px; padding: 13px; font-size: 0.85rem;
+    .comp-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      background: #ffffff;
+      font-size: 0.83rem;
+      color: var(--slate);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .foot-note { text-align: center; font-size: 0.77rem; color: #64748b; margin-top: 16px; }
+    .comp-card.selected {
+      border: 1.5px solid var(--navy);
+      background: #f8fafc;
+    }
+    .comp-card.winner-selected {
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .comp-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+    .comp-card.winner-selected .comp-tag {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .metric-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .action-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-mid);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+    .action-card.primary { border-left-color: var(--emerald); }
+    .action-card.audit { border-left-color: var(--amber); }
+    .action-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+    .action-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--slate);
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .btn-print, .preset-row { display: none; }
+      .panel { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="hero">
-      <div style="display:flex; align-items:center; gap:15px;">
-        <div class="coin-badge">$</div>
-        <div>
-          <h1>Banco Avanza: ¿Dónde invertimos y cuánto ganamos?</h1>
-          <p>Impacto del Modelo Normal y Validación con Ridge &amp; Lasso (4,572 campañas reales)</p>
+    <header class="header">
+      <div>
+        <div class="brand-eyebrow">Banco Avanza &middot; Dirección Comercial y Analítica Predictiva</div>
+        <h1>Evaluación de Retorno Publicitario y Validación de Modelos</h1>
+        <p>Comparativa ejecutiva: Modelo Lineal Estándar frente a Regularización Ridge y Lasso (n = 4,572 campañas)</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">Exportar / Imprimir PDF</button>
+    </header>
+
+    <!-- SECCIÓN 1: SIMULADOR DESDE USD 1,000 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">1. Proyección de Captación desde USD 1,000 en Medios Digitales</h2>
+        <span class="panel-sub">Seleccione o ingrese un monto de inversión para proyectar ventas esperadas</span>
+      </div>
+
+      <div class="sim-controls">
+        <div class="slider-wrap">
+          <label for="slDig">Inversión en Medios Digitales (USD):</label>
+          <input type="range" id="slDig" min="1000" max="100000" step="1000" value="1000" oninput="syncFromSlider()" />
+          <input type="number" id="numDig" class="money-input" min="1000" max="100000" step="1000" value="1000" oninput="syncFromInput()" />
+        </div>
+        <div class="preset-row">
+          <button class="preset-btn active" id="p1000" onclick="setDig(1000)">USD 1,000</button>
+          <button class="preset-btn" id="p10000" onclick="setDig(10000)">USD 10,000</button>
+          <button class="preset-btn" id="p54000" onclick="setDig(54000)">USD 54,000 (Promedio)</button>
+          <button class="preset-btn" id="p100000" onclick="setDig(100000)">USD 100,000</button>
         </div>
       </div>
-      <button class="btn" onclick="window.print()">🖨️ Guardar PDF</button>
-    </div>
 
-    <!-- BLOQUE 1: CALCULADORA DESDE $1,000 COMPARANDO NORMAL VS RIDGE VS LASSO -->
-    <div class="section">
-      <h2>💰 1. Predicción de Ventas desde USD 1,000 (Normal vs. Ridge vs. Lasso)</h2>
-      <p style="margin:0 0 10px; font-size:0.9rem;">Elige o escribe cuánto quieres invertir en <b>Medios Digitales</b> (desde <b>$1,000</b> hasta <b>$100,000</b>) y mira en vivo cuánto proyecta ganar cada modelo:</p>
-
-      <div class="calc-box">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <b>Inversión Digital (USD):</b>
-          <input type="range" id="slDig" min="1000" max="100000" step="1000" value="1000" oninput="syncFromSlider()" style="flex:1; min-width:170px; accent-color:#2563eb; cursor:pointer;" />
-          <input type="number" id="numDig" class="input-money" min="1000" max="100000" step="1000" value="1000" oninput="syncFromInput()" />
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Modelo Lineal Base</div>
+          <div class="kpi-value" id="predNormal">USD 3,394</div>
+          <div class="kpi-meta">Error en prueba: 2.00% &middot; R&sup2; = 0.99216</div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="setDig(1000)">USD 1,000</button>
-          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="setDig(10000)">USD 10,000</button>
-          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="setDig(54000)">USD 54,000 (Prom.)</button>
-          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="setDig(100000)">USD 100,000</button>
+        <div class="kpi-card">
+          <div class="kpi-label">Validación Ridge (&alpha; = 754.31)</div>
+          <div class="kpi-value" id="predRidge">USD 3,465</div>
+          <div class="kpi-meta">Error en prueba: 2.01% &middot; R&sup2; = 0.99216</div>
         </div>
-
-        <div class="big-numbers">
-          <div class="num-card">
-            <div class="val" id="predNormal" style="color:#2563eb;">USD 3,394</div>
-            <div class="lbl">1️⃣ Modelo Normal (Lineal)<br><span style="color:#64748b;">Error examen: 2.00%</span></div>
-          </div>
-          <div class="num-card">
-            <div class="val" id="predRidge" style="color:#d97706;">USD 3,465</div>
-            <div class="lbl">2️⃣ Validado con Ridge<br><span style="color:#64748b;">Error examen: 2.01%</span></div>
-          </div>
-          <div class="num-card highlight">
-            <div class="val" id="predLasso" style="color:#047857;">USD 3,664</div>
-            <div class="lbl">🏆 3️⃣ Validado con Lasso (Ganador)<br><span style="color:#065f46;">Menor error examen: 1.99%</span></div>
-          </div>
+        <div class="kpi-card recommended">
+          <div class="kpi-label">Validación Lasso (&alpha; = 0.494) &mdash; Recomendado</div>
+          <div class="kpi-value" id="predLasso">USD 3,664</div>
+          <div class="kpi-meta">Menor error en prueba: <b>1.99%</b> &middot; R&sup2; = 0.99217</div>
         </div>
-
-        <div style="font-size:0.8rem; font-weight:700; color:#065f46;" id="coinLabel">Monedas que regresan con USD 1,000 invertidos (~3.5x):</div>
-        <div id="coinsArea" class="coins-row"></div>
       </div>
-    </div>
 
-    <!-- BLOQUE 2: DEL MODELO NORMAL A LA VALIDACIÓN CON RIDGE Y LASSO -->
-    <div class="section">
-      <h2>🧪 2. Impacto del Modelo Normal vs. Validaciones con Ridge y Lasso</h2>
-      <p style="margin:0 0 12px; font-size:0.9rem;">Haz clic en los 3 pasos en orden para ver cómo el <b>Modelo Normal</b> se somete a prueba y cómo <b>Ridge</b> y <b>Lasso</b> limpian el ruido:</p>
+      <div class="roi-strip" id="roiStrip">
+        Retorno marginal comprobado: por cada <b>USD 1,000</b> invertidos en Medios Digitales, el modelo proyecta un retorno aproximado de <b>USD 3,515 a USD 3,555</b> en apertura de cuentas (factor ~3.5x).
+      </div>
+    </section>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn active" id="btnNormal" onclick="setStage('normal')">1️⃣ Impacto Modelo Normal</button>
-        <button class="btn" id="btnRidge" onclick="setStage('ridge')">2️⃣ Validación con Ridge (α=754.31)</button>
-        <button class="btn" id="btnLasso" onclick="setStage('lasso')">3️⃣ Validación con Lasso (α=0.494)</button>
+    <!-- SECCIÓN 2: MODELO NORMAL VS RIDGE VS LASSO -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">2. Impacto del Modelo Normal frente a las Validaciones Ridge y Lasso</h2>
+        <span class="panel-sub">Evaluación cruzada (5-fold) sobre conjunto de entrenamiento (80%) y prueba (20%)</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="btnNormal" onclick="setStage('normal')">1. Modelo Lineal Normal</button>
+        <button class="tab-btn" id="btnRidge" onclick="setStage('ridge')">2. Validación Ridge (&alpha;=754.31)</button>
+        <button class="tab-btn" id="btnLasso" onclick="setStage('lasso')">3. Validación Lasso (&alpha;=0.494)</button>
       </div>
 
       <div class="bar-row">
-        <div class="bar-label">🚀 Medios Digitales</div>
-        <div class="bar-track"><div id="barDig" class="bar-fill" style="background:var(--blue); width:88%;">+3.511</div></div>
-        <div class="bar-val" id="valDig">+USD 3,511 / 1k</div>
+        <div class="bar-name">Medios Digitales</div>
+        <div class="bar-track"><div id="barDig" class="bar-fill" style="background:var(--navy-mid); width:88%;">+3.5107</div></div>
+        <div class="bar-stat" id="valDig">+USD 3,511 / USD 1k</div>
       </div>
       <div class="bar-row">
-        <div class="bar-label">🔗 Seminarios</div>
-        <div class="bar-track"><div id="barSem" class="bar-fill" style="background:var(--sun); width:14%;">+0.133</div></div>
-        <div class="bar-val" id="valSem">+USD 133 / 1k</div>
+        <div class="bar-name">Seminarios Financieros</div>
+        <div class="bar-track"><div id="barSem" class="bar-fill" style="background:var(--amber); width:14%;">+0.1332</div></div>
+        <div class="bar-stat" id="valSem">+USD 133 / USD 1k</div>
       </div>
       <div class="bar-row">
-        <div class="bar-label">✉️ Email Marketing</div>
-        <div class="bar-track"><div id="barEml" class="bar-fill" style="background:var(--coral); width:9%;">+0.076</div></div>
-        <div class="bar-val" id="valEml">+USD 76 / 1k</div>
+        <div class="bar-name">Email Marketing</div>
+        <div class="bar-track"><div id="barEml" class="bar-fill" style="background:var(--neutral-bar); width:9%;">+0.0765</div></div>
+        <div class="bar-stat" id="valEml">+USD 76 (no significativo)</div>
       </div>
       <div class="bar-row">
-        <div class="bar-label">⭐ Influencers</div>
-        <div class="bar-track"><div id="barInf" class="bar-fill" style="background:var(--purple); width:11%;">+0.104</div></div>
-        <div class="bar-val" id="valInf">+USD 104 / 1k</div>
+        <div class="bar-name">Influencers</div>
+        <div class="bar-track"><div id="barInf" class="bar-fill" style="background:var(--neutral-bar); width:11%;">+0.1036</div></div>
+        <div class="bar-stat" id="valInf">+USD 104 (no significativo)</div>
       </div>
 
-      <div id="stageMsg" class="val-banner">
-        1️⃣ <b>Modelo Normal:</b> Ya acierta muy bien (99.22% en campañas nuevas, sin sobreajuste), pero deja activos los 4 canales aunque Email e Influencers casi no aporten nada.
+      <div id="stageMsg" class="stage-note">
+        <b>Modelo Lineal Normal:</b> Presenta un desempeño estable fuera de muestra (R&sup2; = 0.99216, MAPE = 2.00%, sin sobreajuste), pero retiene variables sin significancia estadística (Email Marketing e Influencers).
       </div>
 
-      <div class="grid-3">
-        <div class="stage-card active-card" id="cardNormal">
-          <span class="badge" style="background:var(--blue);">1. MODELO NORMAL</span>
-          <div><b>Práctica (80%):</b> R² 0.9936 | Error 2.08%</div>
-          <div><b>Examen (20%):</b> R² 0.9922 | Error 2.00%</div>
-          <div style="margin-top:5px; color:#334155;">No tiene sobreajuste, pero mantiene 4 canales (incluidos 2 sin impacto real).</div>
+      <div class="comp-grid">
+        <div class="comp-card selected" id="cardNormal">
+          <span class="comp-tag">1. Modelo Normal</span>
+          <div class="metric-line"><span>R&sup2; Entrenamiento / Prueba</span><b>0.99361 / 0.99216</b></div>
+          <div class="metric-line"><span>MAE Prueba</span><b>USD 2,841</b></div>
+          <div class="metric-line"><span>MAPE Prueba</span><b>2.00%</b></div>
+          <p style="margin:8px 0 0;">Sin sobreajuste, aunque mantiene activos los 4 canales en la ecuación.</p>
         </div>
-        <div class="stage-card" id="cardRidge">
-          <span class="badge" style="background:var(--sun);">2. VALIDACIÓN RIDGE</span>
-          <div><b>Práctica (80%):</b> R² 0.9936 | Error 2.09%</div>
-          <div><b>Examen (20%):</b> R² 0.9922 | Error 2.01%</div>
-          <div style="margin-top:5px; color:#334155;">Frena un poco Email (0.073) e Influencer (0.089), pero <b>no elimina ninguno</b>.</div>
+        <div class="comp-card" id="cardRidge">
+          <span class="comp-tag">2. Validación Ridge</span>
+          <div class="metric-line"><span>R&sup2; Entrenamiento / Prueba</span><b>0.99361 / 0.99216</b></div>
+          <div class="metric-line"><span>MAE Prueba</span><b>USD 2,847</b></div>
+          <div class="metric-line"><span>MAPE Prueba</span><b>2.01%</b></div>
+          <p style="margin:8px 0 0;">Reduce levemente los pesos débiles (penalización L2), pero conserva los 4 canales.</p>
         </div>
-        <div class="stage-card" id="cardLasso">
-          <span class="badge" style="background:var(--mint);">3. VALIDACIÓN LASSO 🏆</span>
-          <div><b>Práctica (80%):</b> R² 0.9936 | Error 2.07%</div>
-          <div><b>Examen (20%):</b> R² <b>0.9922</b> | Error <b>1.99%</b></div>
-          <div style="margin-top:5px; color:#065f46;"><b>¡Apaga Email e Influencer a 0.00!</b> Da el menor error con solo 2 canales.</div>
+        <div class="comp-card" id="cardLasso">
+          <span class="comp-tag">3. Validación Lasso &middot; Óptimo</span>
+          <div class="metric-line"><span>R&sup2; Entrenamiento / Prueba</span><b>0.99361 / 0.99217</b></div>
+          <div class="metric-line"><span>MAE Prueba</span><b>USD 2,828</b></div>
+          <div class="metric-line"><span>MAPE Prueba</span><b>1.99%</b></div>
+          <p style="margin:8px 0 0;">Anula exactamente a <b>0.00</b> Email e Influencer, logrando el menor error con solo 2 variables.</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- BLOQUE 3: QUÉ HACEMOS MAÑANA -->
-    <div class="section">
-      <h2>🚀 3. Qué hacemos mañana (Decisión ejecutiva en 3 pasos)</h2>
-      <div class="steps">
-        <div class="step-box" style="background:#ecfdf5;">
-          <b>1. Invertir fuerte en Digital</b><br>
-          Pausar Influencers y redirigir fondos a Medios Digitales: por cada USD 1,000 vuelven ~USD 3,515–3,555.
+    <!-- SECCIÓN 3: LINEAMIENTOS ESTRATÉGICOS -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">3. Recomendaciones Estratégicas para Dirección Comercial</h2>
+        <span class="panel-sub">Decisiones prioritarias respaldadas por Lasso y Econometría OLS</span>
+      </div>
+
+      <div class="action-grid">
+        <div class="action-card primary">
+          <h3>1. Priorizar Inversión en Medios Digitales</h3>
+          <p>Concentrar el crecimiento presupuestario en pauta digital, único canal con retorno elevado y estadísticamente sólido (USD 3,515–3,555 por cada USD 1,000 invertidos).</p>
         </div>
-        <div class="step-box" style="background:#fffbeb;">
-          <b>2. Probar Seminarios aparte (A/B)</b><br>
-          Hacer Seminarios 1 mes en una ciudad sin variar pauta digital (hoy corren 87% pegados).
+        <div class="action-card">
+          <h3>2. Suspender o Rediseñar Email e Influencers</h3>
+          <p>Ninguna categoría de influencer (Mega, Macro, Micro o Nano) genera diferenciación y Lasso llevó ambos canales a cero. Se recomienda reasignar este gasto hacia medios digitales.</p>
         </div>
-        <div class="step-box" style="background:#eff6ff;">
-          <b>3. Cero vacíos en el sistema</b><br>
-          Bloquear registros sin monto o ventas (solo 16 casos incompletos causaron los desvíos extremos).
+        <div class="action-card audit">
+          <h3>3. Auditar Seminarios con Pruebas A/B</h3>
+          <p>Debido a su alta correlación con pauta digital (r = 0.87), debe fijarse un presupuesto acotado y medirse en campañas aisladas antes de ampliar su inversión.</p>
         </div>
       </div>
-      <div class="foot-note">
-        Validado con GridSearchCV (5-fold, 50 valores de α) | Práctica 80% (3,657) vs. Examen 20% (915) | MAE Lasso = USD 2,828 | MSE = 65.35.
+
+      <div class="footer">
+        Base analizada: n = 4,572 registros (80% entrenamiento / 20% prueba) &middot; Optimización con GridSearchCV (5-fold, 50 valores de &alpha;) &middot; MSE Lasso = 65.35 &middot; Sin evidencia de sobreajuste.
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
     function setDig(val) {
       document.getElementById("slDig").value = val;
       document.getElementById("numDig").value = val;
+      updatePresets(val);
       calc();
     }
+    function updatePresets(val) {
+      [1000, 10000, 54000, 100000].forEach(p => {
+        const el = document.getElementById("p" + p);
+        if (el) el.classList.toggle("active", Number(val) === p);
+      });
+    }
     function syncFromSlider() {
-      document.getElementById("numDig").value = document.getElementById("slDig").value;
+      const v = document.getElementById("slDig").value;
+      document.getElementById("numDig").value = v;
+      updatePresets(v);
       calc();
     }
     function syncFromInput() {
@@ -263,65 +558,61 @@
       if (v < 1000) v = 1000;
       if (v > 100000) v = 100000;
       document.getElementById("slDig").value = v;
+      updatePresets(v);
       calc();
     }
     function calc() {
       const usd = Math.max(1000, parseFloat(document.getElementById("slDig").value) || 1000);
       const d = usd / 1000.0;
-      // Real intercepts & Digital slopes from Banco Avanza dataset
       const yNorm = Math.max(0, (-0.1169 + 3.5107 * d) * 1000);
       const yRidg = Math.max(0, (-0.0421 + 3.5069 * d) * 1000);
       const yLass = Math.max(0, ( 0.1486 + 3.5152 * d) * 1000);
       document.getElementById("predNormal").textContent = "USD " + Math.round(yNorm).toLocaleString();
       document.getElementById("predRidge").textContent  = "USD " + Math.round(yRidg).toLocaleString();
       document.getElementById("predLasso").textContent  = "USD " + Math.round(yLass).toLocaleString();
-      document.getElementById("coinLabel").textContent = `Monedas multiplicadas al invertir USD ${usd.toLocaleString()} en Digital (con Lasso):`;
-      const area = document.getElementById("coinsArea");
-      area.innerHTML = "";
-      const n = Math.min(28, Math.max(3, Math.round(yLass / 12500) + (d <= 2 ? 3 : 2)));
-      for (let i = 0; i < n; i++) {
-        const c = document.createElement("span");
-        c.className = "mini-coin";
-        c.textContent = "$";
-        area.appendChild(c);
-      }
+      document.getElementById("roiStrip").innerHTML =
+        `Proyección para <b>USD ${usd.toLocaleString()}</b> invertidos en Medios Digitales: con el modelo recomendado (<b>Lasso</b>) se estiman <b>USD ${Math.round(yLass).toLocaleString()}</b> en apertura de cuentas (margen de error medio del 1.99%, factor ~3.5x).`;
     }
     calc();
 
     const stages = {
       normal: {
         w: ["88%", "14%", "9%", "11%"],
-        t: ["+3.511", "+0.133", "+0.076", "+0.104"],
-        v: ["+USD 3,511 / 1k", "+USD 133 / 1k", "+USD 76 (ruido)", "+USD 104 (ruido)"],
-        c: ["var(--blue)", "var(--sun)", "var(--coral)", "var(--purple)"],
-        msg: "1️⃣ <b>Modelo Normal:</b> Ya predice con 99.22% de acierto en datos nuevos (MAE $2,841, MAPE 2.00%), pero mantiene encendidos Email e Influencer aunque no tengan impacto real."
+        t: ["+3.5107", "+0.1332", "+0.0765", "+0.1036"],
+        v: ["+USD 3,511 / USD 1k", "+USD 133 / USD 1k", "+USD 76 (no significativo)", "+USD 104 (no significativo)"],
+        c: ["var(--navy-mid)", "var(--amber)", "var(--neutral-bar)", "var(--neutral-bar)"],
+        msg: "<b>Modelo Lineal Normal:</b> Presenta un desempeño estable fuera de muestra (R&sup2; = 0.99216, MAPE = 2.00%, sin sobreajuste), pero retiene variables sin significancia estadística (Email Marketing e Influencers)."
       },
       ridge: {
         w: ["87%", "15%", "8%", "9%"],
-        t: ["+3.507", "+0.142", "+0.073", "+0.089"],
-        v: ["+USD 3,507 / 1k", "+USD 142 / 1k", "+USD 73 (encogido)", "+USD 89 (encogido)"],
-        c: ["var(--blue)", "var(--sun)", "var(--coral)", "var(--purple)"],
-        msg: "2️⃣ <b>Validación Ridge (α=754.31):</b> Confirma que no hay sobreajuste (MAPE 2.01%, MAE $2,847) y encoge un poco Email e Influencer, pero <b>deja los 4 canales activos</b>."
+        t: ["+3.5069", "+0.1424", "+0.0728", "+0.0888"],
+        v: ["+USD 3,507 / USD 1k", "+USD 142 / USD 1k", "+USD 73 (atenuado L2)", "+USD 89 (atenuado L2)"],
+        c: ["var(--navy-mid)", "var(--amber)", "var(--neutral-bar)", "var(--neutral-bar)"],
+        msg: "<b>Validación Ridge (&alpha; = 754.31):</b> Confirma la estabilidad del modelo (MAPE = 2.01%, MAE = USD 2,847) y atenúa ligeramente los coeficientes menos relevantes, aunque mantiene activas las 4 variables."
       },
       lasso: {
         w: ["89%", "14%", "0%", "0%"],
-        t: ["+3.515", "+0.128", "", ""],
-        v: ["+USD 3,515 / 1k ✓", "+USD 128 / 1k ✓", "USD 0 🔒 (Apagado)", "USD 0 🔒 (Apagado)"],
-        c: ["var(--mint)", "var(--sun)", "var(--coral)", "var(--purple)"],
-        msg: "🏆 3️⃣ <b>Validación Lasso (α=0.494) — Ganador:</b> ¡Apaga automáticamente Email e Influencer a <b>USD 0</b> y logra la mejor puntería en el examen (MAPE <b>1.99%</b>, MAE <b>$2,828</b>, MSE <b>65.35</b>)!"
+        t: ["+3.5152", "+0.1279", "", ""],
+        v: ["+USD 3,515 / USD 1k", "+USD 128 / USD 1k", "USD 0.00 (Excluido)", "USD 0.00 (Excluido)"],
+        c: ["var(--emerald)", "var(--amber)", "var(--neutral-bar)", "var(--neutral-bar)"],
+        msg: "<b>Validación Lasso (&alpha; = 0.494) &mdash; Modelo Recomendado:</b> Depura automáticamente Email Marketing e Influencers llevándolos a <b>0.00</b> y obtiene el menor error en prueba (MAPE = <b>1.99%</b>, MAE = <b>USD 2,828</b>, MSE = <b>65.35</b>)."
       }
     };
     function setStage(k) {
       ["normal", "ridge", "lasso"].forEach(s => {
         const cap = s.charAt(0).toUpperCase() + s.slice(1);
         document.getElementById("btn" + cap).classList.toggle("active", s === k);
-        document.getElementById("card" + cap).classList.toggle("active-card", s === k);
+        const card = document.getElementById("card" + cap);
+        card.classList.remove("selected", "winner-selected");
+        if (s === k) {
+          card.classList.add(k === "lasso" ? "winner-selected" : "selected");
+        }
       });
       const d = stages[k];
       ["Dig", "Sem", "Eml", "Inf"].forEach((id, i) => {
         const bar = document.getElementById("bar" + id);
         bar.style.width = d.w[i];
-        bar.style.background = d.c[i];
+        bar.style.backgroundColor = d.c[i];
         bar.textContent = d.t[i];
         document.getElementById("val" + id).textContent = d.v[i];
       });
